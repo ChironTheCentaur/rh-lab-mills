@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Unconditional Mills' Theorem and Existence of Mills' Constant
+  description: Unconditional Lean 4 / Mathlib formalization of Mills' (1947) theorem that there exists
+    a real number A > 1 such that ⌊A^(3^n)⌋ is prime for every positive integer n (Mills.exists'), together
+    with the existence of a least such real number, Mills' constant (Mills.exists_least), matching google-deepmind/formal-conjectures
+    verbatim. The proof combines the cube-chain construction of Ryan Kalfus (rh-mills-cubes-lean, Apache-2.0)
+    with Tomas Ortega's unconditional prime-in-short-interval theorem [x - 128 x^(2/3), x] from TomasOrtega/Sidon
+    (Apache-2.0).
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A41
+  - 11N05
+sources:
+- title: A prime-representing function
+  authors:
+  - W. H. Mills
+  type: paper
+  location: Bull. Amer. Math. Soc. 53 (1947), 604
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Proves existence of a real A > 1 with ⌊A^(3^n)⌋ prime for all n ≥ 1 using Ingham's prime-gap bound.
+- title: Determining Mills' Constant and a Note on Honaker's Problem
+  authors:
+  - Chris K. Caldwell
+  - Yuanyou Cheng
+  type: paper
+  location: J. Integer Seq. 8 (2005), Article 05.4.1
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Establishes existence of the minimal Mills constant via infimum of cube-chain intervals.
+- title: TomasOrtega/Sidon (unconditional prime in [x - 128 x^(2/3), x])
+  authors:
+  - Tomas Ortega
+  type: repository
+  location: https://github.com/TomasOrtega/Sidon (commit 735de6d7c67b81a28b1e07e3f2661dbc17bb89d6, Apache-2.0)
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Provides the unconditional short-interval prime theorem rescaled in MillsUncond/PrimeIntervalScaled.lean.
+- title: ryankalfus/rh-mills-cubes-lean (cube-chain construction for Mills' theorem)
+  authors:
+  - Ryan Kalfus
+  type: repository
+  location: Vendored under MillsUncond/Vendor/ with LICENSE-ryankalfus (Apache-2.0)
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Provides the cube-chain and least-element reduction from primes between consecutive cubes to Mills.exists'
+    and Mills.exists_least.
+completeness:
+  scope: partial
+  note: Proves Mills.exists' and Mills.exists_least unconditionally. Saito's irrationality theorem and
+    Caldwell–Cheng's numerical decimal digits of Mills' constant are not claimed in this entry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, TomasOrtega/Sidon,
+      and verbatim statement audits.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: local machine
+    prompting_notes: Rescaled Sidon's unconditional short-interval prime theorem to obtain primes between
+      consecutive cubes n^3 and (n+1)^3 for all large n and connected it to the vendored cube-chain construction.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents, crediting Tomas Ortega
+    (Sidon) and Ryan Kalfus (rh-mills-cubes-lean).
+fidelity:
+  divergences: None relative to FormalConjectures/Wikipedia/Mills.lean; IsMills, IsMinMills, exists',
+    and exists_least match verbatim.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: 'Statements checked verbatim against FormalConjectures/Wikipedia/Mills.lean; compiled cleanly
+    under Lean 4.35.0 and audited with #print axioms.'
+alignment:
+  namespace: Mills
+  statements:
+  - source: Mills (1947), existence of a prime-representing constant A > 1
+    lean: Mills.exists'
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to MillsUncond.mills_exists'.
+  - source: Existence of the least Mills constant
+    lean: Mills.exists_least
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to MillsUncond.mills_exists_least.
+acknowledgements: Built on Lean 4, Mathlib, TomasOrtega/Sidon (Apache-2.0), Ryan Kalfus's cube-chain formalization
+  (Apache-2.0), and google-deepmind/formal-conjectures.
