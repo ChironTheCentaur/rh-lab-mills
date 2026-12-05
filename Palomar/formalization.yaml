@@ -37,23 +37,6 @@ sources:
   relationship: formalizes
   author_endorsement: not-contacted
   note: Establishes existence of the minimal Mills constant via infimum of cube-chain intervals.
-- title: TomasOrtega/Sidon (unconditional prime in [x - 128 x^(2/3), x])
-  authors:
-  - Tomas Ortega
-  type: repository
-  location: https://github.com/TomasOrtega/Sidon (commit 735de6d7c67b81a28b1e07e3f2661dbc17bb89d6, Apache-2.0)
-  relationship: adapts
-  author_endorsement: not-contacted
-  note: Provides the unconditional short-interval prime theorem rescaled in MillsUncond/PrimeIntervalScaled.lean.
-- title: ryankalfus/rh-mills-cubes-lean (cube-chain construction for Mills' theorem)
-  authors:
-  - Ryan Kalfus
-  type: repository
-  location: Vendored under MillsUncond/Vendor/ with LICENSE-ryankalfus (Apache-2.0)
-  relationship: adapts
-  author_endorsement: not-contacted
-  note: Provides the cube-chain and least-element reduction from primes between consecutive cubes to Mills.exists'
-    and Mills.exists_least.
 completeness:
   scope: partial
   note: Proves Mills.exists' and Mills.exists_least unconditionally. Saito's irrationality theorem and
@@ -80,14 +63,14 @@ automation:
   notes: Directed and maintained by Skyler Niedzielski using AI coding agents, crediting Tomas Ortega
     (Sidon) and Ryan Kalfus (rh-mills-cubes-lean).
 fidelity:
-  divergences: None relative to FormalConjectures/Wikipedia/Mills.lean; IsMills, IsMinMills, exists',
-    and exists_least match verbatim.
+  divergences: None relative to FormalConjectures/Wikipedia/Mills.lean at commit 2207c54d0dbe960de591d280f997b195bf3f6e28;
+    `IsMills`, `IsMinMills`, `exists'`, and `exists_least` match verbatim.
 review:
   status: self-assessed
   reviewers:
   - Skyler Niedzielski
-  notes: 'Statements checked verbatim against FormalConjectures/Wikipedia/Mills.lean; compiled cleanly
-    under Lean 4.35.0 and audited with #print axioms.'
+  notes: 'Statements checked verbatim against FormalConjectures/Wikipedia/Mills.lean at commit 2207c54d0dbe960de591d280f997b195bf3f6e28;
+    compiled cleanly under Lean 4.35.0 and audited with #print axioms.'
 alignment:
   namespace: Mills
   statements:
@@ -103,3 +86,15 @@ alignment:
     note: Delegates to MillsUncond.mills_exists_least.
 acknowledgements: Built on Lean 4, Mathlib, TomasOrtega/Sidon (Apache-2.0), Ryan Kalfus's cube-chain formalization
   (Apache-2.0), and google-deepmind/formal-conjectures.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/2207c54d0dbe960de591d280f997b195bf3f6e28/FormalConjectures/Wikipedia/Mills.lean
+  relationship: builds-on
+  note: Reproduces `IsMills`, `IsMinMills`, `Mills.exists'`, and `Mills.exists_least` verbatim.
+- id: https://github.com/TomasOrtega/Sidon/tree/735de6d7c67b81a28b1e07e3f2661dbc17bb89d6
+  relationship: builds-on
+  note: Tomas Ortega's Sidon repository (Apache-2.0, pinned in lake-manifest.json), supplying the unconditional
+    short-interval prime theorem in [x - 128 x^(2/3), x] rescaled in MillsUncond/PrimeIntervalScaled.lean.
+- id: https://github.com/ryankalfus/rh-mills-cubes-lean/tree/68bb40d9442e4730e0efa341e190650993a60ef3
+  relationship: adapts
+  note: Ryan Kalfus's cube-chain reduction for Mills' theorem (Apache-2.0, adapted under MillsUncond/Vendor/Construction.lean
+    and Least.lean with LICENSE-ryankalfus).
